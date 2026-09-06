@@ -124,7 +124,7 @@ Error_Handler();
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
-  {
+  {//while
 	  for(i=0; i<4; i++){
 		  HAL_GPIO_TogglePin(GPIOI, GPIO_PIN_15>>i);
 		  HAL_Delay(500);
