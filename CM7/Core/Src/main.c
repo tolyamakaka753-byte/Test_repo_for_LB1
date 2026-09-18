@@ -46,6 +46,7 @@
 
 /* USER CODE BEGIN PV */
 uint8_t i = 0;
+uint8_t interrupt = 0;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -125,19 +126,18 @@ Error_Handler();
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-	  if(HAL_GPIO_ReadPin(GPIOC, GPIO_PIN_13) == GPIO_PIN_RESET){
-		  for(i=0; i<4; i++){
-			  HAL_GPIO_TogglePin(GPIOI, GPIO_PIN_12<<i);
-			  HAL_Delay(500);
-		  }
-	  }
-	  else{
-		  for(i=0; i<4; i++){
-			  HAL_GPIO_TogglePin(GPIOI, GPIO_PIN_15>>i);
-			  HAL_Delay(500);
-		  }
-	  }
-
+	if(interrupt == 0){
+		for(i=0; i<4; i++){
+		  HAL_GPIO_TogglePin(GPIOI, GPIO_PIN_12<<i);
+		  HAL_Delay(500);
+		}
+	}
+	else{
+		for(i=0; i<4; i++){
+		  HAL_GPIO_TogglePin(GPIOI, GPIO_PIN_15>>i);
+		  HAL_Delay(500);
+		}
+	}
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
@@ -220,7 +220,7 @@ static void MX_GPIO_Init(void)
 
   /*Configure GPIO pin : PC13 */
   GPIO_InitStruct.Pin = GPIO_PIN_13;
-  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
 
@@ -230,6 +230,10 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(GPIOI, &GPIO_InitStruct);
+
+  /* EXTI interrupt init*/
+  HAL_NVIC_SetPriority(EXTI15_10_IRQn, 0, 0);
+  HAL_NVIC_EnableIRQ(EXTI15_10_IRQn);
 
 }
 
