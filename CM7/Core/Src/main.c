@@ -46,7 +46,7 @@
 
 /* USER CODE BEGIN PV */
 uint8_t i = 0;
-uint8_t interrupt = 0;
+uint16_t interrupt = 0;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -126,18 +126,15 @@ Error_Handler();
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-	if(interrupt == 0){
-		for(i=0; i<4; i++){
-		  HAL_GPIO_TogglePin(GPIOI, GPIO_PIN_12<<i);
-		  HAL_Delay(500);
-		}
+
+	for(i=0; i<4; i++){
+		HAL_GPIO_WritePin(GPIOI, GPIO_PIN_12<<i, RESET);
 	}
-	else{
-		for(i=0; i<4; i++){
-		  HAL_GPIO_TogglePin(GPIOI, GPIO_PIN_15>>i);
-		  HAL_Delay(500);
-		}
+	HAL_Delay(interrupt);
+	for(i=0; i<4; i++){
+		HAL_GPIO_WritePin(GPIOI, GPIO_PIN_12<<i, SET);
 	}
+	HAL_Delay(30 - interrupt);
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
