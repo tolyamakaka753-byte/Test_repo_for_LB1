@@ -26,7 +26,12 @@
 
 /* Private typedef -----------------------------------------------------------*/
 /* USER CODE BEGIN PTD */
-
+typedef struct{
+	uint8_t Pins;
+	uint16_t Pulse;
+	uint16_t Pause;
+	uint8_t NumberOfPulses;
+}Pin_PulseTypeDef;
 /* USER CODE END PTD */
 
 /* Private define ------------------------------------------------------------*/
@@ -53,12 +58,19 @@ uint16_t interrupt = 0;
 void SystemClock_Config(void);
 static void MX_GPIO_Init(void);
 /* USER CODE BEGIN PFP */
-
+void MakePulse(Pin_PulseTypeDef* str);
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-
+void MakePulse(Pin_PulseTypeDef* str){
+	for(i = 0; i < (str->NumberOfPulses); i++){
+		GPIOI->ODR|=1<<str->Pins;
+		HAL_Delay(str->Pulse);
+		GPIOI->ODR&=~(1<<str->Pins);
+		HAL_Delay(str->Pause);
+	}
+}
 /* USER CODE END 0 */
 
 /**
@@ -68,7 +80,11 @@ static void MX_GPIO_Init(void);
 int main(void)
 {
   /* USER CODE BEGIN 1 */
-
+	Pin_PulseTypeDef FirstStr;
+	FirstStr.Pins = 12;
+	FirstStr.Pulse = 1000;
+	FirstStr.Pause = 1000;
+	FirstStr.NumberOfPulses = 5;
   /* USER CODE END 1 */
 /* USER CODE BEGIN Boot_Mode_Sequence_0 */
   int32_t timeout;
@@ -126,15 +142,10 @@ Error_Handler();
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-
-	for(i=0; i<4; i++){
-		HAL_GPIO_WritePin(GPIOI, GPIO_PIN_12<<i, RESET);
-	}
-	HAL_Delay(interrupt);
-	for(i=0; i<4; i++){
-		HAL_GPIO_WritePin(GPIOI, GPIO_PIN_12<<i, SET);
-	}
-	HAL_Delay(30 - interrupt);
+	  if(interrupt == 1){
+		  MakePulse(&FirstStr);
+		  interrupt = 0;
+	  }
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
