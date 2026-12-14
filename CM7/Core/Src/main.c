@@ -52,6 +52,7 @@ typedef struct{
 /* USER CODE BEGIN PV */
 uint8_t i = 0;
 uint16_t interrupt = 0;
+uint16_t for_git_var = 0;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
