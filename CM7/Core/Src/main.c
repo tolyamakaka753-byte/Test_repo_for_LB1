@@ -137,6 +137,13 @@ Error_Handler();
 		  HAL_Delay(i);
 		  LL_GPIO_SetOutputPin(GPIOI, LL_GPIO_PIN_12|LL_GPIO_PIN_13|LL_GPIO_PIN_14|LL_GPIO_PIN_15);
 		  HAL_Delay(25-i);
+
+		  for(i=1; i<25; i++){
+			  LL_GPIO_ResetOutputPin(GPIOI, LL_GPIO_PIN_12|LL_GPIO_PIN_13|LL_GPIO_PIN_14|LL_GPIO_PIN_15);
+			  HAL_Delay(i);
+			  LL_GPIO_SetOutputPin(GPIOI, LL_GPIO_PIN_12|LL_GPIO_PIN_13|LL_GPIO_PIN_14|LL_GPIO_PIN_15);
+			  HAL_Delay(25-i);
+		  // brawl stars kfjgsn jbhsnjbdbh fsdgs
 	  }
     /* USER CODE END WHILE */
 
